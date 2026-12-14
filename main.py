@@ -21,6 +21,13 @@ from fastapi import FastAPI
 
 app = FastAPI()
 
+#importar os outros arquivos apenas depois da criação do app
+from auth_routes import auth_router
+from order_routes import order_router
+
+app.include_router(auth_router)
+app.include_router(order_router)
+
 # rotas do sistema: 
 # dominio/rota  (path)
 # (endpoint)
